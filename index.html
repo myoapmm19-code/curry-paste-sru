@@ -40,7 +40,7 @@
     <div class="gradient-header text-white p-5 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <div class="logo-frame w-12 h-12 rounded-full overflow-hidden shrink-0">
-          <img src="logo-curry.png" alt="โลโก้เครื่องแกง บ้านใหม่นิคม" class="w-full h-full object-cover" />
+          <img id="menu-logo-img" alt="โลโก้เครื่องแกง บ้านใหม่นิคม" class="w-full h-full object-cover" />
         </div>
         <div>
           <p class="font-bold text-sm leading-tight">กลุ่มเครื่องแกง</p>
@@ -79,7 +79,7 @@
     <div class="max-w-4xl mx-auto text-center">
       <div class="flex flex-col sm:flex-row items-center justify-center gap-5 my-3">
         <div class="logo-frame w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden shrink-0">
-          <img src="logo-curry.png" alt="สะอาด รสชาติแกงใต้ ไร้สารกันบูด เครื่องแกง บ้านใหม่นิคม" class="w-full h-full object-cover" />
+          <img id="hero-logo-img" alt="สะอาด รสชาติแกงใต้ ไร้สารกันบูด เครื่องแกง บ้านใหม่นิคม" class="w-full h-full object-cover" />
         </div>
         <div class="text-center sm:text-left">
           <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold leading-snug">
@@ -159,6 +159,169 @@
   </footer>
 
   <script>
+    // วาดโลโก้กลุ่มเครื่องแกง บ้านใหม่นิคม ลง Canvas แล้วใส่ให้ทั้งส่วนหัวและเมนูด้านข้าง
+    function buildGroupLogoDataUrl() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+
+      // พื้นหลังสีส้มอิฐแบบโลโก้
+      ctx.fillStyle = '#b95c26';
+      ctx.fillRect(0, 0, 512, 512);
+
+      // ข้อความโค้งด้านบน: สะอาด รสชาติแกงใต้ ไร้สารกันบูด
+      const topText = 'สะอาด รสชาติแกงใต้ ไร้สารกันบูด';
+      ctx.save();
+      ctx.font = 'bold 31px "Prompt", sans-serif';
+      ctx.fillStyle = '#140f0c';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const cx = 256, cy = 235, r = 185;
+      const totalAngle = Math.PI * 1.08;
+      const startAngle = -Math.PI / 2 - totalAngle / 2;
+      for (let i = 0; i < topText.length; i++) {
+        const ch = topText[i];
+        const frac = topText.length > 1 ? i / (topText.length - 1) : 0.5;
+        const angle = startAngle + frac * totalAngle;
+        ctx.save();
+        ctx.translate(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r);
+        ctx.rotate(angle + Math.PI / 2);
+        ctx.fillText(ch, 0, 0);
+        ctx.restore();
+      }
+      ctx.restore();
+
+      // พริกแดงโค้งตรงกลาง
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(145, 205);
+      ctx.quadraticCurveTo(255, 115, 385, 195);
+      ctx.quadraticCurveTo(265, 165, 155, 218);
+      ctx.closePath();
+      ctx.fillStyle = '#dc2626';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#7f1d1d';
+      ctx.stroke();
+
+      // ขั้วพริกสีเขียว
+      ctx.beginPath();
+      ctx.moveTo(382, 194);
+      ctx.quadraticCurveTo(405, 182, 422, 198);
+      ctx.lineTo(414, 206);
+      ctx.quadraticCurveTo(398, 196, 385, 199);
+      ctx.closePath();
+      ctx.fillStyle = '#15803d';
+      ctx.fill();
+      ctx.restore();
+
+      // คำว่า "เครื่องแกง"
+      ctx.save();
+      ctx.font = 'italic bold 44px "Prompt", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = '#451a03';
+      ctx.strokeText('เครื่องแกง', 256, 224);
+      ctx.fillStyle = '#fff7ed';
+      ctx.fillText('เครื่องแกง', 256, 224);
+      ctx.restore();
+
+      // คำว่า "บ้านใหม่นิคม"
+      ctx.save();
+      ctx.font = 'bold 58px "Prompt", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = '#451a03';
+      ctx.strokeText('บ้านใหม่นิคม', 256, 286);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('บ้านใหม่นิคม', 256, 286);
+      ctx.restore();
+
+      // พริกเล็กด้านขวาของคำว่าบ้านใหม่นิคม
+      ctx.save();
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.ellipse(422, 276, 15, 5.5, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.ellipse(428, 290, 14, 5, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // แถบสมุนไพรด้านล่าง (หอมแดง กระเทียม ต้นหอม)
+      ctx.save();
+      // เส้นฐานเบาๆ
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(65, 368);
+      ctx.lineTo(447, 368);
+      ctx.stroke();
+
+      // หอมแดงซ้าย
+      ctx.fillStyle = '#7e22ce';
+      ctx.beginPath();
+      ctx.ellipse(185, 353, 18, 22, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fef3c7';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      // ต้นหอมยาวไปทางซ้าย
+      ctx.strokeStyle = '#22c55e';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(170, 353);
+      ctx.lineTo(75, 344);
+      ctx.stroke();
+
+      // กระเทียมกลาง
+      ctx.fillStyle = '#fef3c7';
+      ctx.beginPath();
+      ctx.ellipse(256, 354, 21, 22, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#92400e';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // หอมหัวใหญ่ / หอมแดงขวา
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.ellipse(324, 354, 19, 21, -0.15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#78350f';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // ต้นหอมด้านขวา
+      ctx.strokeStyle = '#16a34a';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(345, 356);
+      ctx.lineTo(432, 344);
+      ctx.moveTo(345, 358);
+      ctx.lineTo(426, 358);
+      ctx.stroke();
+      ctx.restore();
+
+      // เบอร์โทร 088-787-1436
+      ctx.save();
+      ctx.font = 'bold 42px "Prompt", sans-serif';
+      ctx.fillStyle = '#1c1917';
+      ctx.textAlign = 'center';
+      ctx.fillText('088-787-1436', 256, 422);
+      ctx.restore();
+
+      return c.toDataURL('image/png');
+    }
+
+    const logoDataUrl = buildGroupLogoDataUrl();
+    const heroLogo = document.getElementById('hero-logo-img');
+    const menuLogo = document.getElementById('menu-logo-img');
+    if (heroLogo) heroLogo.src = logoDataUrl;
+    if (menuLogo) menuLogo.src = logoDataUrl;
+
     function toggleMenu(open) {
       const drawer = document.getElementById('side-menu');
       const backdrop = document.getElementById('menu-backdrop');
